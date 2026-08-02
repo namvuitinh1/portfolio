@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Photography</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #ffffff;
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  .canvas {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .module {
+    width: 100%;
+    display: block;
+  }
+  .module img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  /* responsive video/embed wrapper, tỉ lệ khung hình lấy đúng theo dữ liệu gốc */
+  .embed-wrap {
+    position: relative;
+    width: 100%;
+    height: 0;
+    overflow: hidden;
+  }
+  .embed-wrap iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="canvas">
+
+  <!-- Ảnh 1 — tỉ lệ 1400x788 (56.29%) -->
+  <div class="module">
+    <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/93e915236490075.69086cdce92fa.jpg" alt="" loading="lazy">
+  </div>
+
+  <!-- Ảnh 2 — tỉ lệ 1400x977 (69.79%) -->
+  <div class="module">
+    <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/698973236490075.6911665e2ec3d.jpg" alt="" loading="lazy">
+  </div>
+
+  <!-- Video 1 — 7680x976 (12.71%) — video dạng panorama siêu rộng -->
+  <div class="module">
+    <div class="embed-wrap" style="padding-bottom:12.71%;">
+      <iframe src="https://player.vimeo.com/video/1127248764?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1"
+        allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <!-- Video 2 — 1920x1978 (103.02%) — video gần vuông, hơi cao hơn rộng -->
+  <div class="module">
+    <div class="embed-wrap" style="padding-bottom:103.02%;">
+      <iframe src="https://player.vimeo.com/video/1126900004?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1"
+        allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <!-- Ảnh 3 — ẢNH DỊ: kích thước thật 1400x10595 (756.79%) — ảnh cuộn dài -->
+  <div class="module">
+    <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/787bd3236490075.68edb4130fdbb.png" alt="" loading="lazy">
+  </div>
+
+  <!-- Ảnh 4 — tỉ lệ 1400x1799 (128.5%) -->
+  <div class="module">
+    <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/631059236490075.69086cdcea452.png" alt="" loading="lazy">
+  </div>
+
+  <!-- Video 3 — 1920x1678 (87.4%) -->
+  <div class="module">
+    <div class="embed-wrap" style="padding-bottom:87.4%;">
+      <iframe src="https://player.vimeo.com/video/1139241855?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&loop=1&muted=1"
+        allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <!-- Video 4 — 1920x1512 (78.75%) -->
+  <div class="module">
+    <div class="embed-wrap" style="padding-bottom:78.75%;">
+      <iframe src="https://player.vimeo.com/video/1161380816?badge=0&autopause=0&player_id=0&app_id=58479"
+        allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <!-- Video 5 — 1920x928 (48.33%) -->
+  <div class="module">
+    <div class="embed-wrap" style="padding-bottom:48.33%;">
+      <iframe src="https://player.vimeo.com/video/1126878787?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&loop=1&muted=1"
+        allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
