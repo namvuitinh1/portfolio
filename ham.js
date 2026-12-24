@@ -1,0 +1,36 @@
+// Bên trong bức tranh: con mắt dõi theo người xem, con ngươi là miệng đường hầm. Đi tới đâu sáng tới đó.
+import { T, da, troi, goi, ong, luoi, re, gio, mau } from './chat.js';
+import { V, R, kep, em, DO, XUONG, LUC, anh, tranhTreo, matLuoi, ANH } from './hinh.js';
+import { TRANH } from './phong.js';
+const P = [V(0, 0, -.8), V(0, 0, -6)]; for (let i = 1; i < 12; i++) P.push(V(Math.sin(i * .85) * 5, -Math.sin(i * .6) * 3.4, -6 - i * 9.4)); P.push(V(P[12].x * .6, P[12].y, -118), V(P[12].x * .5, P[12].y, -125));
+export const DUONG = new T.CatmullRomCurve3(P), CUOI = P[P.length - 1];
+export function Tranh() {
+  const g = new T.Group(), mat = new T.Group(), ham = new T.Group(), uMo = { value: 1 }, uG = { value: V(0, 0, 1) }, uD = { value: 0 };
+  /* khuôn: chỗ duy nhất trên tờ báo nhìn xuyên được vào trong */
+  const khuon = new T.Mesh(new T.PlaneGeometry(TRANH.w, TRANH.h), new T.ShaderMaterial({ depthFunc: T.AlwaysDepth, stencilWrite: true, stencilRef: 1, stencilFunc: T.EqualStencilFunc, vertexShader: 'void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'void main(){gl_FragDepth=1.;gl_FragColor=vec4(0.,0.,0.,1.);}' }));
+  khuon.renderOrder = 5.5; const to = new T.Mesh(khuon.geometry, new T.MeshBasicMaterial({ color: '#000', depthWrite: false, stencilWrite: true, stencilRef: 1, stencilZPass: T.ReplaceStencilOp })); to.renderOrder = 5; to.position.z = khuon.position.z = -.02; g.add(khuon, to);
+  const troi1 = troi({ a: '#04135a', b: '#0b3fe8', c: '#0a1a55', e: '#2aa9ff', pd: [.62, .34, -1], pr: .36, set: .55 }); mat.add(troi1);
+  const m = matLuoi(uMo, uG, uD, .62, 1), con = new T.Group(); con.add(m.mi, m.nhan, m.long);
+  const r1 = goi(), r2 = goi(); for (let i = 0; i < 22; i++) { const a = i / 22 * 6.283 + R(-.1, .1), d = V(Math.cos(a) * 1.3, Math.sin(a), R(-.6, .1)); re(i % 3 ? r1 : r2, d.clone().multiplyScalar(R(2, 2.8)).setZ(R(-2.4, -1)), d, R(3, 5), R(.08, .18), 2); }
+  con.add(new T.Mesh(luoi(r1), da(DO, { s: 1.6, k: 6 })), new T.Mesh(luoi(r2), da(LUC, { s: 1.6, k: 6 }))); con.position.z = -2.2; mat.add(con); g.add(mat);
+  /* đường hầm. Chỗ treo tranh tính trước để vách ở đó phẳng ra và dây leo tránh đi */
+  const CHO = ANH.map((_, i) => { const u = .15 + i * .088, c = DUONG.getPointAt(u), t = DUONG.getTangentAt(u), s = i % 2 ? 1 : -1, n = V(-t.z, 0, t.x).normalize().multiplyScalar(s); return { u, n, p: c.clone().addScaledVector(n, 3.36) }; }), uTr = { value: CHO.map(c => c.p) };
+  const uVao = { value: 0 }, SANG = 'float dz9=vW.z-cameraPosition.z;float sg9=smoothstep(2.5,-3.,dz9)*smoothstep(-17.,-3.5,dz9)*uVao;sg9*=.86+.14*vn(vec3(uT*5.,1.,1.));c*=sg9;', FV = 'uniform float uVao;', DAI = 520;
+  const o = new T.Mesh(new T.TubeGeometry(DUONG, 560, 3.6, 96, false), da(['#16020a', '#5c0512', '#a81a12', '#e2561c', '#ffc04a'], { side: T.BackSide, mep: 0, u: { uVao, uTr }, fh: FV, s: .55, k: 13, w: .85, vh: 'uniform vec3 uTr[9];', day: .8, gan: '#1f8f7a', l: [.2, .8, .6], rim: 0,
+    dv: `float a=uv.x*${DAI}.;p+=normal*(-3.6+1.02)*(1.-smoothstep(.0,.05,uv.x));float fo=pow(abs(sin(a*.27+sin(uv.y*6.283*3.)*.5)),6.)*smoothstep(.02,.07,uv.x)*smoothstep(1.,.96,uv.x);float w2=fb(position*.9),ph9=1.;for(int i=0;i<9;i++)ph9=min(ph9,smoothstep(1.7,3.,distance(position,uTr[i])));fo*=ph9;w2=mix(.42,w2,ph9);p-=normal*(fo*.6+(w2-.5)*1.3*smoothstep(.02,.07,uv.x)+.1*sin(uv.y*6.283*9.+a*.1));vP=p;n=normalize(normal+.9*vec3(vn(position*2.1)-.5,vn(position*2.1+5.)-.5,cos(a*.27)*fo));`,
+    df: `float a=vU.x*${DAI}.;c=mix(c,vec3(.02,.2,.22),smoothstep(.12,.0,abs(sin(a*.27)))*.7);c*=vec3(1.05,.8,.75);${SANG}c*=.74;` })); ham.add(o);
+  const G1 = goi(), G2 = goi(); for (let i = 0; i < 34; i++) { const u = R(.1, .95), c = DUONG.getPointAt(u), a = R(0, 6.28), d = V(Math.cos(a), Math.sin(a), 0), q = c.clone().addScaledVector(d, 3.4), e = c.clone().addScaledVector(V(Math.cos(a + R(.5, 1.1)), Math.sin(a + R(.5, 1.1)), 0), 3.4).add(V(0, 0, R(-5, -2))), k = q.clone().lerp(e, .5); if (CHO.some(t => [q, k, e].some(x => x.distanceTo(t.p) < 2.7))) continue; ong(i % 3 ? G1 : G2, [q, k, e], R(.05, .14), R(.04, .09), 24, 6, .3); if (i % 2) re(G1, q, d.clone().negate().add(V(0, 0, R(-1, 1))), R(.8, 1.5), .04, 1); }
+  ham.add(new T.Mesh(luoi(G1), da(LUC, { s: 1.4, df: SANG, u: { uVao }, fh: FV })), new T.Mesh(luoi(G2), da(XUONG, { s: 1.4, df: SANG, u: { uVao }, fh: FV })));
+  const gc = goi(), dc = []; for (let i = 0; i <= 90; i++) { const u = i / 90, p = DUONG.getPointAt(u); dc.push(V(p.x + .5 * Math.sin(i * .5) * Math.min(1, u * 9), p.y - .55 - 1.35 * Math.min(1, u * 9) + .25 * Math.sin(i * .9), p.z)); } ong(gc, dc, .055, .075, 700, 6);
+  ham.add(new T.Mesh(luoi(gc), new T.ShaderMaterial({ uniforms: { uT: gio, uVao }, vertexShader: 'varying vec2 v;varying vec3 vW;void main(){v=uv;vW=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 v;varying vec3 vW;uniform float uT,uVao;void main(){float d=vW.z-cameraPosition.z;gl_FragColor=vec4(vec3(.6,.035,.02)*smoothstep(3.,-1.,d)*smoothstep(-40.,-8.,d)*uVao,1.);}' })));
+  /* ảnh sản phẩm: khung gỗ treo sát vách, tắt đèn cho tới khi có người đi tới */
+  const treo = ANH.map(([f, ten, w, h], i) => { const { p, n } = CHO[i], cao = w > h ? 1.6 : 2.3, k = tranhTreo(anh(f), cao * w / h, cao, { den: { value: 0 }, ten }); k.position.copy(p).addScaledVector(n, -.5); k.lookAt(k.position.clone().sub(n)); k.rotateY((i % 2 ? 1 : -1) * .5); k.userData.ben = i % 2 ? 1 : -1; /* tranh xoay sẵn về phía người đang trượt tới, máy chỉ cần nghiêng nhẹ */ k.userData.m.userData = { f, ten }; ham.add(k); return k; });
+  const nap = new T.Mesh(new T.CircleGeometry(1.4, 32), new T.MeshBasicMaterial({ color: '#000', side: T.DoubleSide })); nap.position.z = -.95; nap.visible = false; ham.add(nap); g.add(ham);
+  const ms = []; g.traverse(x => { if (x.isMesh && x !== khuon && x !== to) { x.renderOrder = x === troi1 ? 6 : 7; x.material.stencilWrite = true; x.material.stencilRef = 1; x.material.stencilFunc = T.EqualStencilFunc; ms.push(x.material); } });
+  let trong = null, nx = 0, ny = 0, chop = 4; const cr = V(0, 0, 0);
+  return { g, ham, mat, treo, khuon, bam: treo.map(k => k.userData.m), up(dt, cam, s, doc) {
+    const z = cam.position.z, t = z < 1.4; if (t !== trong) { trong = t; ms.forEach(m => { m.stencilFunc = t ? T.AlwaysStencilFunc : T.EqualStencilFunc; m.stencilWrite = !t; }); khuon.visible = to.visible = !t; } mat.visible = z > -1.05; nap.visible = z < -1.3;
+    /* con mắt nhìn đúng chỗ người xem đang đứng */
+    cr.copy(cam.position).sub(con.position).normalize(); const k = kep((z - 1) / 8); nx += (kep(cr.x * 1.05, -.62, .62) * k - nx) * (1 - Math.exp(-6 * dt)); ny += (kep(cr.y * 1.05, -.4, .4) * k - ny) * (1 - Math.exp(-6 * dt)); uG.value.set(nx, ny, Math.sqrt(1 - nx * nx - ny * ny)); chop -= dt; uMo.value = z > 9 && chop < 0 ? kep(Math.abs(chop + .13) / .13) : 1; if (chop < -.26) chop = R(3, 7); uD.value = .5 * em(kep((6 - z) / 5)); uVao.value = em(kep((1.6 - z) / 4.5));
+    for (const q of treo) { const d = q.position.z - z, m = d < .8 && d > -15 ? em(kep((d + 15) / 6)) : 0, u = q.userData; u.den.value += (m - u.den.value) * (1 - Math.exp(-3.2 * dt)); q.scale.setScalar(doc && u.m.geometry.parameters.width > 2 ? .78 : 1); q.visible = u.den.value > .004; } } };
+}
