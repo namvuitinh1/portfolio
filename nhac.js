@@ -76,5 +76,6 @@ export function nhacNen(ac, ra) {
     const dai = BAI[i].dai * 60 / BAI[i].bpm, lap = () => { t = Math.max(t, ac.currentTime + .15); if (D) D.choi(i, t); else for (const [l, b] of ds) { const s = ac.createBufferSource(); s.buffer = b; s.connect(lop[l].vao); s.start(t - TOI); m.ng.add(s); s.onended = () => { m.ng.delete(s); s.disconnect(); }; } t += dai; h = setTimeout(lap, Math.max(200, (t - ac.currentTime - 3) * 1000)); }; lap(); if (SAU[i] !== undefined) setTimeout(() => hien === m && tai(SAU[i]), 2500); };
   /* v: độ nguy 0..1 mở dần lớp 1 rồi lớp 2; am: tiếng chung, 0 là tắt phụt */
   const cang = (v, am = 1) => { if (!hien || (Math.abs(v - cu[0]) < .02 && am === cu[1])) return; const doi = am !== cu[1]; cu = [v, am]; const n = ac.currentTime, e = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }; hien.lop[1].gain.setTargetAtTime(e(v / .4), n, .35); hien.lop[2].gain.setTargetAtTime(e((v - .45) / .4), n, .45); if (doi) hien.g.gain.setTargetAtTime(.9 * am, n, am ? .12 : .02); };
-  return { dat, cang };
+  /* im hẳn, nhường chỗ cho bài riêng của một màn */ const tat = () => { if (!hien) return; const c = hien; hien = null; clearTimeout(h); c.g.gain.cancelScheduledValues(ac.currentTime); c.g.gain.setTargetAtTime(0, ac.currentTime, .15); setTimeout(() => { c.ng.forEach(s => { try { s.stop(); } catch {} }); c.g.disconnect(); }, 1500); };
+  return { dat, cang, tat };
 }

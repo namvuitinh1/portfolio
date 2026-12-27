@@ -5,7 +5,7 @@ export const MAN = [['cau', 'Cầu Rồng', 'Đà Nẵng, 2025. Năm Nam bắt �
 export const KET = { cai: ['Bóng tối', 'Bạn cứ đòi tìm thân mình, nên bị kéo thẳng tới đây.'], khonglo: ['Bị nhìn thấy', 'Nó quay lại rồi. Nó thấy bạn.'], chay: ['Chạy hụt', 'Bạn đứng trong vùng sáng lâu quá.'], tim: ['Lỡ nhịp', 'Tim nó vẫn đập. Bạn thì bị đẩy ra ngoài.'], mat: ['Thua con mắt', 'Nó nói rồi mà. Thua thì vẫn được xem, chỉ là chẳng đọc được gì.'], thoat: ['Đọc được rồi', ''], that: ['Nam mời đi ăn', ''] };
 export const TONG = 14, CAN = 9, XEM = 5; // xem đủ XEM phim hoặc ảnh thì tới được phòng tối
 /* ===== HẾT CHỮ ===== */
-const K = 'da-nang-2025'; let d = { man: [], ket: [], vat: [], xem: [] }; try { d = { ...d, ...JSON.parse(localStorage.getItem(K) || '{}') }; } catch {}
+const K = 'da-nang-2025'; let d = { man: [], ket: [], vat: [], xem: [], gian: [] }; const thua = {}; /* số lần thua chỉ nhớ tới khi tải lại trang */ try { d = { ...d, ...JSON.parse(localStorage.getItem(K) || '{}') }; } catch {}
 const ghi = () => { try { localStorage.setItem(K, JSON.stringify(d)); } catch {} };
 const them = (o, x) => { if (d[o].includes(x)) return false; d[o].push(x); ghi(); return true; };
-export const so = { man: x => them('man', x), ket: x => them('ket', x), vat: x => them('vat', x), xem: x => them('xem', x), co: (o, x) => d[o].includes(x), dem: o => d[o].length, get duVat() { return d.vat.length >= CAN; } };
+export const so = { man: x => them('man', x), ket: x => them('ket', x), vat: x => them('vat', x), xem: x => them('xem', x), co: (o, x) => d[o].includes(x), dem: o => d[o].length, /* đếm số lần thua: [ở màn này, tổng mọi màn] */ demThua(vi) { thua[vi] = (thua[vi] || 0) + 1; return [thua[vi], Object.values(thua).reduce((a, b) => a + b, 0)]; }, /* gõ cheat: mở mọi màn, màn nào chưa tự tới thì ghi dấu */ moGian() { for (const [k] of MAN) if (!d.man.includes(k)) { d.man.push(k); d.gian.push(k); } ghi(); }, get duVat() { return d.vat.length >= CAN; } };
