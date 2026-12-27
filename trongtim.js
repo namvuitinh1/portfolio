@@ -57,16 +57,19 @@ export async function Ngap() {
   })); chi.visible = false; g.add(chi);
   const XA = { sau: 34, fd: .0045 }; /* hai biển đứng trên cột cao tít phía chân trời, không bị biển trước che */
   const quangCao = dayBien(g, [[-8.6, 0, -9.5, 3, 5.3, .42], [9.2, 0, -9, 3, 5.3, -.45], [-25, 19, -92, 9, 16, .2, XA], [25, 19, -92, 9, 16, -.2, XA]], [[-4.4, 0, -13, 2.2, 3.9, .25], [4.6, 0, -12, 2.2, 3.9, -.25], [-27.5, 21, -150, 9, 16, .12], [27.5, 21, -150, 9, 16, -.12]], { suong: SU, fd: .008 });
-  const choi = { bat: false, mo: 1, sap: 0, keo: 0, dang: 0 };
+  const choi = { bat: false, mo: 1, sap: 0, keo: 0, dang: 0, buon: 0, tan: 0 };
+  /* bụi bay lên lúc bàn tay tan biến */
+  const NB = 900, bP = [], bQ = []; for (let i = 0; i < NB; i++) { const a = R(0, 6.283), r = R(0, 1); bP.push(Math.cos(a) * r * 3.4, R(-6, 5.4), Math.sin(a) * r * 1.6); bQ.push(R(0, .7), R(.5, 1), R(0, 6.28)); } const bG = new T.BufferGeometry(); bG.setAttribute('position', new T.Float32BufferAttribute(bP, 3)); bG.setAttribute('q', new T.Float32BufferAttribute(bQ, 3)); const uB = { value: 0 };
+  const buiTay = new T.Points(bG, new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uB, uT: gio }, vertexShader: 'attribute vec3 q;uniform float uB,uT;varying float a;void main(){float t=clamp((uB-q.x)/.9,0.,1.);vec3 p=position+vec3(sin(q.z+uT*1.3)*1.2*t+t*2.2,t*t*7.*q.y+t,sin(q.z*2.+uT)*t);a=smoothstep(0.,.12,t)*(1.-smoothstep(.45,1.,t));vec4 m=modelViewMatrix*vec4(p,1.);gl_PointSize=(a<=0.?0.:140.*q.y)/max(1.,-m.z);gl_Position=projectionMatrix*m;}', fragmentShader: 'varying float a;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(mix(vec3(1.,.95,.75),vec3(1.,.55,.18),d*2.),a);}' })); buiTay.position.set(0, 4.6, -15); buiTay.frustumCulled = false; buiTay.visible = false; g.add(buiTay);
   g.visible = false; const w = V(0, 0, 0); let nx = 0, ny = 0;
   return { g, tay, chi, choi, lechNuoc, quangCao, matO: () => tay.mat.getWorldPosition(w), up(dt, t, cam) {
     chi.visible = true; /* chỉ luôn có mặt, ván chơi chỉ là lúc được kéo nó */ { const dg = choi.dang ? 1 : 0; if (dg !== dg0) { dg0 = dg; kick = 1; } /* lò xo: nắm vào thì sợi căng bật lên, thả ra thì chùng xuống và nảy vài nhịp rồi lặng */
       const dich = dg ? .96 : choi.keo * .35, n = Math.max(1, Math.ceil(dt / .012)); for (let i = 0; i < n; i++) { vCang += ((dich - uChi.uCang.value) * 120 - vCang * 9) * dt / n; uChi.uCang.value += vCang * dt / n; }
       kick *= Math.exp(-4.2 * dt); uChi.uRung.value = tien(uChi.uRung.value, Math.max(kick, dg * .1), 26, dt); } uChi.uKeo.value = tien(uChi.uKeo.value, choi.keo, 14, dt); uChi.uDang.value = tien(uChi.uDang.value, choi.dang, 9, dt); uChi.uMo.value = choi.mo;
-    for (let i = 0; i < 5; i++) { const m = em(kep((t - 1.6 - i * .22) / 2.2)), co = choi.bat ? (choi.mo ? .75 : .14) : .2; tay.uCo.value[i] = (i === 4 ? 1.1 : 2.6) * (1 - m) + (co + .07 * Math.sin(t * (choi.bat && choi.mo ? 3.2 : .8) + i)) * m; }
+    for (let i = 0; i < 5; i++) { const m = em(kep((t - 1.6 - i * .22) / 2.2)), co = choi.bat ? (choi.mo ? .75 : .14) : choi.buon ? .42 : .2; tay.uCo.value[i] = (i === 4 ? 1.1 : 2.6) * (1 - m) + (co + .07 * Math.sin(t * (choi.bat && choi.mo ? 3.2 : .8) + i)) * m; }
     tay.g.rotation.z = .05 * Math.sin(t * .35); quangCao.bien.forEach((p, i) => { p.position.y = p.userData.y + Math.sin(t * .8 + i * 1.7) * .2; p.rotation.z = Math.sin(t * .7 + i * 3.4) * .06; }); /* biển trôi bập bềnh */
     if (choi.bat) { const muc = choi.mo ? 1 : choi.sap ? .08 + .16 * Math.abs(Math.sin(t * 28)) : .02; tay.uMo.value = tien(tay.uMo.value, muc, choi.mo ? 22 : 12, dt); }
-    else tay.uMo.value = em(kep((t - 4) / 1.1)) * (t % 6.3 < .16 && t > 6 ? .1 : 1);
+    else tay.uMo.value = em(kep((t - 4) / 1.1)) * (t % 6.3 < .16 && t > 6 ? .1 : 1) * (1 - .42 * choi.buon) * (1 - kep(choi.tan * 2.4)); tay.uTan.value = choi.tan * 1.02; tay.mat.visible = choi.tan < .4; uB.value = choi.tan * 1.6; buiTay.visible = choi.tan > 0 && choi.tan < 1;
     tay.mat.getWorldPosition(w); const d = cam.position.clone().sub(w).normalize(); nx = tien(nx, kep(d.x * 1.2, -.5, .5), 5, dt); ny = tien(ny, kep(d.y * 1.2, -.4, .4), 5, dt); tay.uG.value.set(nx, ny, Math.sqrt(1 - nx * nx - ny * ny)); tay.uD.value = choi.bat && choi.mo ? .085 : .14 + .04 * Math.sin(t);
   } };
 }

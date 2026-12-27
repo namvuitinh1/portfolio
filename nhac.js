@@ -33,6 +33,9 @@ export const BAI = [
   { bpm: 104, dai: 32, chac: 1, to: [1.4, .8, .48], n: [...L_(0, [...day([38, 38, 34, 33], [0, null, null, 7, null, null, 12, null, 0, null, null, 8, null, 7, null, null], .5, .3, .72), ...gio_(32, 2, .4), ...hop(0, [38, 50], 16, .22), ...hop(16, [34, 46], 8, .24), ...hop(24, [33, 45], 8, .26)]),
     ...L_(1, [...day([50, 50, 46, 45], [0, 3, 7, 3, 12, 3, 7, 3, 0, 3, 8, 3, 12, 3, 8, 3], .5, .3, .6), ...go(32, 4, [[0, 38, .75], [2.5, 38, .5], [3, 41, .45]])]),
     ...L_(2, [...go(32, 2, [[0, 36, 1], [.5, 43, .45], [1, 36, .7], [1.5, 43, .5], [1.75, 43, .42]]), [0, 'br', 26, 4, .9], [16, 'br', 22, 4, .9], [24, 'br', 21, 4, 1], [0, 're', 77, 8, .6], [8, 're', 78, 8, .65], [16, 're', 80, 8, .7], [24, 're', 81, 8, .85]])] },
+  /* 14. Con mắt kể lại: buồn, chậm, chỉ có tiếng đàn rải và một giọng kéo dài xuống dần */
+  { bpm: 58, dai: 32, n: [...[[45, 52, 57, 60, 64], [41, 48, 53, 57, 60], [48, 55, 60, 64, 67], [43, 50, 55, 59, 62], [38, 45, 53, 57, 62], [45, 52, 57, 60, 64], [41, 48, 53, 57, 60], [40, 47, 52, 56, 59]].flatMap((h, k) => [0, 1, 2, 3, 4, 3, 2, 3].map((j, i) => [k * 4 + i * .5, 'da', h[j], i ? 2.4 : 4, i ? .3 : .48])), ...[[45, 57, 60, 64], [41, 57, 60, 65], [48, 55, 60, 64], [43, 55, 59, 62], [38, 53, 57, 62], [45, 57, 60, 64], [41, 53, 57, 60], [40, 52, 56, 59]].flatMap((h, k) => hop(k * 4, h, 4.6, .24)),
+    [1, 'ke', 76, 2.4, .5], [3.5, 'ke', 74, .6, .36], [4, 'ke', 72, 3.4, .5], [8, 'ke', 71, 1, .36], [9, 'ke', 72, .9, .4], [10, 'ke', 67, 3.6, .48], [14, 'ke', 69, .9, .36], [15, 'ke', 71, 1, .4], [16, 'ke', 77, 2.6, .58], [19, 'ke', 76, .9, .4], [20, 'ke', 72, 3.6, .54], [24.5, 'ke', 69, 1.3, .42], [26, 'ke', 72, 1.8, .46], [28, 'ke', 71, 3.8, .52], [30, 'ch', 83, 4, .16]] },
 ];
 export function doNghe(ac, ra) { // dàn nhạc
   const vang = ac.createConvolver(), L = ac.sampleRate * 4 | 0, b = ac.createBuffer(2, L, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let y = 0; for (let i = 0; i < L; i++) { const k = i / L; y += ((Math.random() * 2 - 1) - y) * (.75 - .6 * k); d[i] = y * Math.pow(1 - k, 2.6); } } vang.buffer = b;
@@ -62,7 +65,7 @@ export function doNghe(ac, ra) { // dàn nhạc
   return { nhom, lop, choi(i, t0, ds = BAI[i].n) { const B = BAI[i], p = 60 / B.bpm; for (const [t, k, n, d, v, l = 0] of ds) { dich = lop[l]; G[k](t0 + t * p + (Math.random() - .3) * (B.chac ? .004 : .022), k === 'ti' ? hz(n) * 1.4 : hz(n), d * p, v * (B.to?.[l] ?? 1)); } return B.dai * p; } };
 }
 /* Nhạc nền phát từ file thu sẵn (nguon/nhac-san/thu.cjs): tính từng nốt trong lúc chơi quá nặng, laptop yếu bị rè. Không tải được file thì mới tự tính như cũ. */
-const SAU = { 0: 3, 3: 1, 1: 9, 9: 5, 5: 10, 10: 11, 11: 12, 12: 13 }, TOI = .1; /* TOI: khoảng lặng đầu file */
+const SAU = { 0: 3, 3: 1, 1: 9, 9: 5, 5: 10, 10: 11, 11: 12, 12: 13, 13: 14 }, TOI = .1; /* TOI: khoảng lặng đầu file */
 export function nhacNen(ac, ra) {
   let hien = null, h = 0, cu = [-1, -1]; const kho = new Map();
   const tai = i => { if (kho.has(i)) { const p = kho.get(i); kho.delete(i); kho.set(i, p); return p; } const p = Promise.all([0, 1, 2].filter(l => BAI[i].n.some(n => (n[5] || 0) === l)).map(async l => { const r = await fetch(`tieng/nhac/${i}-${l}.mp3`); if (!r.ok) throw Error('nhac ' + r.status); return [l, await ac.decodeAudioData(await r.arrayBuffer())]; })).catch(e => { console.warn(e); kho.delete(i); return null; }); kho.set(i, p); while (kho.size > 3) kho.delete(kho.keys().next().value); return p; };

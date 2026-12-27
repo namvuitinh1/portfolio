@@ -18,6 +18,8 @@ i,cite,address{font-style:normal}
 em{font:500 1em/1 var(--nhan);letter-spacing:-.02em;color:var(--vang)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:3px solid var(--vang);outline-offset:4px}
 #ve{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}#ve:active{cursor:grabbing}#ve.tro{cursor:pointer}
+/* hồi tưởng: đoạn phim ngắn quay lại từng màn, màu cũ và tối dần ở mép */
+#hoi{position:fixed;inset:0;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .7s,visibility 0s .7s}#hoi.on{opacity:1;visibility:visible;transition:opacity .35s}#hoi video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s;filter:sepia(.62) saturate(.62) contrast(1.06) brightness(.86)}#hoi video.on{opacity:1}#hoi:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 38%,#120a05d9 100%)}#hoi:before{content:'';position:absolute;inset:0;z-index:1;background:#fff3dc;opacity:0}#hoi.loe:before{animation:hoiloe .9s ease-out}@keyframes hoiloe{0%{opacity:.95}100%{opacity:0}}
 /* bốn góc khung lấy nét */
 .goc,#mo span,#gat span{--g:#fff;--d:clamp(26px,3.4vw,56px);--n:4px;background:linear-gradient(var(--g),var(--g)) 0 0/var(--d) var(--n),linear-gradient(var(--g),var(--g)) 0 0/var(--n) var(--d),linear-gradient(var(--g),var(--g)) 100% 0/var(--d) var(--n),linear-gradient(var(--g),var(--g)) 100% 0/var(--n) var(--d),linear-gradient(var(--g),var(--g)) 0 100%/var(--d) var(--n),linear-gradient(var(--g),var(--g)) 0 100%/var(--n) var(--d),linear-gradient(var(--g),var(--g)) 100% 100%/var(--d) var(--n),linear-gradient(var(--g),var(--g)) 100% 100%/var(--n) var(--d),var(--nen,transparent);background-repeat:no-repeat}
 /* thước phơi sáng */
@@ -40,10 +42,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus
 #lenh{position:fixed;left:var(--le);top:var(--le);pointer-events:none;max-width:min(38rem,64vw);text-shadow:0 0 16px #000b,0 0 4px #000b;transition:opacity .4s}.dangch :is(#lenh,#phim,#sang,#cuon){opacity:0}#phim,#sang{transition:opacity .4s}
 #lenh h2{font-size:clamp(2rem,4.3vw,4.3rem);background:#090b0dd9;width:fit-content;padding:.08em .3em .18em}#lenh p{display:inline-block;background:var(--vang);color:var(--den);text-shadow:none;font:600 clamp(1.05rem,1.45vw,1.4rem)/1.35 var(--so);padding:.4rem .9rem;margin-top:0}
 #dong{position:fixed;right:var(--le);top:calc(var(--le)*.6);text-align:right;line-height:1}#gio{display:block;font:300 clamp(4.4rem,10.5vw,10.5rem)/.9 var(--so);letter-spacing:-.04em;font-variant-numeric:tabular-nums}#gio.gap{color:var(--vang);animation:gap .5s infinite alternate}@keyframes gap{to{opacity:.55}}
-#dem{display:inline-flex;gap:7px;margin-top:10px}#dem i{width:clamp(26px,3.4vw,54px);height:12px;border:3px solid #fff}#dem i.co{background:var(--vang);border-color:var(--vang)}
+#dem{display:inline-flex;gap:7px;margin-top:10px}#dem i{width:clamp(15px,2.4vw,38px);height:12px;border:3px solid #fff}#dem i.co{background:var(--vang);border-color:var(--vang)}
 /* 6. chữ báo lớn */
 #gat{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;padding:0 4vw}#gat span{--g:var(--do);--nen:#fffffff0;color:var(--do);font:500 clamp(2.3rem,7vw,7.4rem)/1.15 var(--nhan);letter-spacing:-.03em;padding:.42em .7em .5em;text-align:center;text-wrap:balance}
-#gat.on{animation:gat 1.5s both}@keyframes gat{0%{opacity:0;transform:scale(1.3)}8%{opacity:1;transform:none}72%{opacity:1}100%{opacity:0}}
+#gat.on{animation:gat 1.5s both}#gat.duoc span{--g:#0b7a4b;color:#0b7a4b}@keyframes gat{0%{opacity:0;transform:scale(1.3)}8%{opacity:1;transform:none}72%{opacity:1}100%{opacity:0}}
 /* 7. trò chuyện với con mắt: kiểu 2, Hồ sơ vụ án (Nam chọn 24/12): dải máy đánh chữ, chữ cắt từ báo, nút giấy */
 #noi{position:fixed;left:50%;translate:-50% 0;bottom:clamp(20px,4vh,44px);width:min(74rem,92vw);text-align:center;pointer-events:none}
 #noichu{display:inline;background:#1c1b19;color:#efe9d8;font:400 clamp(1.45rem,3.1vw,3.1rem)/1.75 "Xanh Mono",monospace;padding:.2em .5em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
