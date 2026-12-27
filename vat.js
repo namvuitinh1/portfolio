@@ -1,4 +1,4 @@
-// Vật phẩm: 14 khung phim rải trong các màn và ba thế giới lạc. Và cuộn phim ở đoạn kết cuối.
+// Vật phẩm: 14 khung phim rải trong các màn và ba thế giới lạc.
 import { T, gio } from './chat.js';
 import { V, tien } from './hinh.js';
 const VS = 'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
@@ -12,10 +12,3 @@ export function khungPhim(id, s = 1) {
 }
 export function capNhat(k, cam, hien, dt) { const u = k.userData; if (u.lay) u.lay += dt; k.visible = hien && u.lay < .7; if (!k.visible) return; const p = u.lay / .7; k.quaternion.copy(cam.quaternion); k.rotateZ(Math.sin(gio.value * 1.3 + u.s) * .16 + p * 5); k.scale.setScalar(u.s * (1 + .06 * Math.sin(gio.value * 3) + p * 1.6)); u.a.value = 1 - p; }
 
-/* đoạn kết cuối: đứng giữa một cuộn phim đang quay */
-export function CuonPhim() {
-  const g = new T.Group(), N = 14, r = 6.2, rong = 6.2832 * r / N; g.position.set(0, 1800, 0); const quay = new T.Group(); g.add(quay);
-  const bang = new T.Mesh(new T.CylinderGeometry(r + .06, r + .06, 6.4, 112, 1, true), new T.ShaderMaterial({ side: T.BackSide, uniforms: { uT: gio }, vertexShader: VS, fragmentShader: 'varying vec2 v;void main(){vec2 l=vec2(fract(v.x*84.)-.5,min(v.y,1.-v.y)-.055);vec2 d=abs(l)-vec2(.2,.02);float lo=step(max(d.x,d.y),0.);gl_FragColor=vec4(mix(vec3(.045,.03,.028),vec3(1.,.72,.36),lo),1.);}' })); quay.add(bang);
-  const o = [...Array(N)].map((_, i) => { const a = i / N * 6.2832, h = 4.9, m = new T.Mesh(new T.PlaneGeometry(rong * .92, h), new T.ShaderMaterial({ uniforms: { t: { value: null }, co: { value: 0 }, uT: gio, n: { value: i } }, vertexShader: VS, fragmentShader: 'varying vec2 v;uniform sampler2D t;uniform float co,uT,n;void main(){vec3 c=texture2D(t,v).rgb;c+=.08*sin(uT*31.+n*2.)*vec3(1.,.8,.5);vec3 k=vec3(.09,.05,.04)+.05*step(.5,fract((v.x*.55+v.y*1.9)*7.));gl_FragColor=vec4(mix(k,c,co),1.);}' })); m.position.set(Math.sin(a) * r * .985, 0, Math.cos(a) * r * .985); m.rotation.y = a + Math.PI; quay.add(m); return m; });
-  let v = 0; g.visible = false; return { g, o, lai() { v = 0; }, up(dt) { v = tien(v, .16, .5, dt); quay.rotation.y += v * dt; } };
-}

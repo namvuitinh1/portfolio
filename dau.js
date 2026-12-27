@@ -214,10 +214,11 @@ export function Dau(o = {}) {
   }
 
   /* 4. Lọn mái hai bên mặt uốn chữ S nhọn đuôi, né vùng con mắt thứ ba (0, 2.12, 0.9) */
-  for (const [a, L, r] of [
+  for (const [a, L0, r] of [
     [2.05, 1.05, .042], [2.25, 1.65, .055], [2.42, 2.25, .062], [2.66, 2.65, .075], [2.84, 3.0, .085],
     [1.10, 1.0, .040], [.90, 1.60, .052], [.72, 2.20, .060], [.48, 2.60, .072], [.30, 2.95, .082]
   ]) {
+    const L = o.geo ? Math.min(.62, L0 * .4) : L0; /* tóc mai ngắn, lộ hai má (Nam góp ý 26/12) */
     const y = 2.08 + .25 * Math.sin(a), [x, , z] = be(y, a), sx = Math.sign(x || 1);
     const pts = [
       V(x * .98, y, z * .98),
@@ -318,6 +319,24 @@ export function Dau(o = {}) {
     l: [-.6, .75, .6], suong: o.suong, fd: (o.fd || 0) * .35
   }));
   g.add(vuongMien);
+  }
+
+  /* 5. Tóc ngắn phủ kín da đầu (Nam góp ý 26/12: đầu trông bị hói): mọc thẳng từ lớp da đầu đỏ của mô hình, rẽ ngôi hai bên, tránh con mắt trên trán */
+  if (o.geo) {
+    const P = o.geo.attributes.position, Nn = o.geo.attributes.normal, C = o.geo.attributes.color, Tg = o.geo.attributes.aTag, goc = [], S1 = goi(), S2 = goi(), p = V(0, 0, 0), n = V(0, 0, 0), xoay = V(.12, 3.3, -.35);
+    for (let q = 0; q < 26000 && goc.length < 640; q++) {
+      const i = Math.random() * P.count | 0; if (Math.abs(Tg.getX(i) - 1) > .2 || C.getX(i) < .55 || C.getY(i) > .35) continue;
+      p.fromBufferAttribute(P, i); n.fromBufferAttribute(Nn, i).normalize(); if (p.y < (p.z > -.45 ? 1.75 : .75) || (p.z > .55 && Math.abs(p.x) < .42 && p.y < 2.36) || n.dot(V(p.x, p.y - 1.5, p.z + .1)) < 0) continue;
+      const cach = p.z > .2 ? .1 : .14; if (goc.some(k => k[0].distanceTo(p) < cach)) continue; goc.push([p.clone(), n.clone()]);
+    }
+    /* xoáy tóc trên đỉnh: lọn mọc từ vòng quanh, đan chéo qua giữa */
+    for (let i = 0; i < 70; i++) { const a = i * 2.4, r = .15 + .75 * Math.random(), x = Math.cos(a) * r, z = -.45 + Math.sin(a) * r, y = q => 3.42 - .3 * q * q, b = a + R(1.7, 3.6), e = R(.5, .95), x2 = Math.cos(b) * e, z2 = -.45 + Math.sin(b) * e; ong(i % 5 ? S1 : S2, [V(x, y(r) - .06, z), V((x * 2 + x2) / 3, y(r * .6) + .08, (z * 2 + z2) / 3), V((x + x2 * 2) / 3, y(e * .7) + .07, (z + z2 * 2) / 3), V(x2 * 1.1, y(e) - .08, z2 - .05)], R(.07, .11), .004, 9, 5, .08); }
+    for (const [a, N] of goc) {
+      const truoc = kep((a.z - .1) / .7), ben = Math.sign(a.x - .12 || 1), f = a.clone().sub(xoay); f.x += ben * 1.5 * truoc; f.y -= .5; f.z -= .55 * truoc; f.addScaledVector(N, -f.dot(N)).normalize(); f.x += R(-.22, .22); f.z += R(-.18, .18);
+      const L = Math.min(R(.5, .95) * (1 - .15 * truoc), a.z > -.45 ? Math.max(.22, (a.y - 1.5) * .85) : 9), phong = R(.07, .2), pts = [0, .3, .62, 1].map(t => { const k = a.clone().addScaledVector(f, L * t).addScaledVector(N, -.04 + phong * Math.sin(t * 2.6) - L * L * t * t * .3); k.y -= .1 * t * t; if (k.z > .45 && Math.abs(k.x) < .5 && k.y < 2.42) k.x = ben * (.5 + .1 * Math.random()); return k; });
+      ong(Math.random() < .2 ? S2 : S1, pts, R(.06, .105), .004, 9, 5, .08);
+    }
+    g.add(new T.Mesh(luoi(S1), tocG.children[0].material), new T.Mesh(luoi(S2), tocG.children[1].material));
   }
 
   g.traverse(m => { m.frustumCulled = false; });
