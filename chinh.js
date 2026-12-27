@@ -167,7 +167,7 @@ async function chay() {
     ['tro', L(8.2, 13, -30), .7, () => X.k === 'tro' && X.t > 5, 0, 'tro'], ['nha', V(0, 0, 0), .17, () => true, 0, 'nha'], ['chay', L(ox(THAP[4][0]) + .5, .3, oz(THAP[4][1]) + 1.15), .16, () => true, 12, 'chay'],
     ['tim-1', tt.g.position.clone().add(V(doc ? 3.6 : 6.4, 4.6, -3)), .28, () => true, 0, 'tim'], ['tim-2', tt.g.position.clone().add(V(-13, -2.9, 9)), .4, () => true, 0, 'tim'], ['ngap', ng.g.position.clone().add(V(doc ? 4.4 : 9, 1.6, -12)), .36, () => X.t > 3, 0, 'ngap'],
   ].map(([id, p, s, khi, xa, k = 'duong']) => { const g = khungPhim(id, s); g.position.copy(p); canh.add(g); return { g, khi, xa, k, id }; });
-  const gat = s => { const e = $('#gat'); e.firstChild.textContent = s; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); };
+  const gat = s => { $('#bao').classList.remove('on'); /* câu to hiện thì dòng nhắc nhỏ nhường chỗ */ const e = $('#gat'); e.firstChild.textContent = s; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); };
   const lenh = c => { $('#lenh').hidden = !c; if (c) { $('#lenhto').innerHTML = c[0]; $('#lenhnho').textContent = c[1]; $('#lenhnho').hidden = !c[1]; } };
   const rung = v => { X.rung = Math.max(X.rung, it ? v * .15 : v); };
 
